@@ -1,0 +1,6 @@
+{
+  "name": "Credit Card Fraud Detection System",
+  "description": "Detect suspicious credit card transactions using a Scikit-learn Random Forest Machine Learning model connected via Python FastAPI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
