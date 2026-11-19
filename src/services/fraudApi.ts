@@ -5,7 +5,7 @@ import type {
 } from '../types/fraud';
 
 export const DEFAULT_FASTAPI_URL =
-  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+  import.meta.env.VITE_API_URL || 'https://credit-card-fraud-api-s8ik.onrender.com';
 
 export class BackendUnavailableError extends Error {
   public readonly endpoint: string;
@@ -28,7 +28,7 @@ export async function checkBackendHealth(
 ): Promise<BackendHealthResponse> {
   const endpoint = `${normalizeBaseUrl(baseUrl)}/health`;
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 5000);
+  const timeout = window.setTimeout(() => controller.abort(), 90000);
 
   try {
     const response = await fetch(endpoint, {
@@ -71,7 +71,7 @@ export async function predictTransaction(
 ): Promise<PredictionResponse> {
   const endpoint = `${normalizeBaseUrl(baseUrl)}/predict`;
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 8000);
+  const timeout = window.setTimeout(() => controller.abort(), 90000);
 
   try {
     const response = await fetch(endpoint, {
